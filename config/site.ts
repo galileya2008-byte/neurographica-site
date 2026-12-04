@@ -23,7 +23,7 @@ export const navigation = [
   { label: "Программы", href: "/programs" },
   { label: "Статьи и подкасты", href: "/materials" },
   { label: "Выбери свою тему", href: "/topics" },
-  { label: "Подарки", href: "/podarki" },
+  { label: "Для себя", href: "/podarki" },
   { label: "Обо мне", href: "/about" },
   { label: "Вопросы и ответы", href: "/faq" },
   { label: "Контакты", href: "/contacts" },

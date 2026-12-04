@@ -13,7 +13,7 @@ const primaryNavigation = [
   { label: "Нейрографика", href: "/masterclasses" },
   { label: "ИИ для экспертов", href: "/programs/ai-dlya-ekspertov" },
   { label: "Материалы", href: "/materials" },
-  { label: "Бесплатно", href: "/podarki" },
+  { label: "Для себя", href: "/podarki" },
   { label: "Обо мне", href: "/about" },
 ];
 

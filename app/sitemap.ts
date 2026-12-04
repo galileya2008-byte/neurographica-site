@@ -46,6 +46,7 @@ const staticRoutes = [
   "/offer",
   "/sessions/individualnaya",
   "/podarki",
+  "/podarki/filmy-na-novyy-god",
   "/pismo-dedu-morozu",
 
 ];
