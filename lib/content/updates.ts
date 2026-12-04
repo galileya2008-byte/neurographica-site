@@ -28,7 +28,7 @@ export const curatedUpdates: UpdateCard[] = [
     category: "Предложения",
     title: "Декабрь для себя: Адвент",
     description: "Каждый день — новое окошко: практики, творческие задания и отдельные предложения на уроки.",
-    image: "/images/covers/pismo-dedu-morozu.png",
+    image: "/images/covers/advent-2026.webp",
     href: "https://neirogalina.ru/advent-2026",
     date: "2026-12-04",
     action: "Открыть Адвент",
