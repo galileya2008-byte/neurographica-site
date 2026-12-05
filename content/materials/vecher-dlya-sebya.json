@@ -9,7 +9,6 @@
   "publishedAt": "2026-12-05",
   "readingMinutes": 7,
   "badge": "Новое",
-  "notifyTelegram": false,
   "relatedCta": {
     "label": "Ещё материалы для себя",
     "href": "/podarki/"

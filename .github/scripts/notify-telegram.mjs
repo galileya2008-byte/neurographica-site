@@ -163,35 +163,24 @@ function getAddedTopicSlugs() {
     .map((topic) => topic.slug);
 }
 
+// Новые материалы и явно повторно включённые уведомления.
+// Обычные правки опубликованных статей не создают повторный анонс.
 function getAddedMaterialFiles() {
   if (!AFTER_SHA) return [];
-
   const isInitialPush = !BEFORE_SHA || /^0+$/.test(BEFORE_SHA);
   const args = isInitialPush
-    ? [
-        "diff-tree",
-        "--no-commit-id",
-        "--name-only",
-        "--diff-filter=A",
-        "-r",
-        AFTER_SHA,
-        "--",
-        "content/materials",
-      ]
-    : [
-        "diff",
-        "--name-only",
-        "--diff-filter=A",
-        BEFORE_SHA,
-        AFTER_SHA,
-        "--",
-        "content/materials",
-      ];
-
+    ? ["diff-tree", "--no-commit-id", "--name-status", "--diff-filter=A", "-r", AFTER_SHA, "--", "content/materials"]
+    : ["diff", "--name-status", "--diff-filter=AM", BEFORE_SHA, AFTER_SHA, "--", "content/materials"];
   const output = execFileSync("git", args, { encoding: "utf8" }).trim();
-  return output
-    ? output.split(/\r?\n/).filter((file) => file.endsWith(".json"))
-    : [];
+  if (!output) return [];
+  return output.split(/\r?\n/).flatMap((line) => {
+    const [status, file] = line.split("\t");
+    if (!file?.endsWith(".json")) return [];
+    if (status === "A") return [file];
+    const before = JSON.parse(execFileSync("git", ["show", `${BEFORE_SHA}:${file}`], { encoding: "utf8" }));
+    const current = JSON.parse(readFileSync(path.resolve(file), "utf8"));
+    return before.notifyTelegram === false && current.notifyTelegram !== false ? [file] : [];
+  });
 }
 
 function topicCover(topic) {
