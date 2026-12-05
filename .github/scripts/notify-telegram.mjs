@@ -265,6 +265,10 @@ for (const slug of getAddedTopicSlugs()) {
 const files = getAddedMaterialFiles();
 for (const file of files) {
   const material = JSON.parse(readFileSync(path.resolve(file), "utf8"));
+  if (material.notifyTelegram === false) {
+    console.log(`Telegram notification disabled for material: ${material.slug}`);
+    continue;
+  }
   await publishPost({
     type: material.type,
     title: material.title,
