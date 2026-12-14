@@ -1,3 +1,5 @@
+import { ArticleShare } from "@/components/materials/article-share";
+import { siteConfig } from "@/config/site";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Container } from "@/components/layout/container";
 import { CurvedLines } from "@/components/decor/curved-lines";
@@ -76,6 +78,10 @@ export function MaterialPageView({ material }: MaterialPageViewProps) {
         ) : null}
 
         <MarkdownContent content={material.content} className="mt-10" />
+
+        {material.type === "article" && (
+          <ArticleShare title={material.title} url={`${siteConfig.url}/materials/${material.slug}/`} />
+        )}
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border/70 pt-8 sm:flex-row">
           <Button href="/materials" variant="secondary">
