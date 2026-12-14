@@ -1,3 +1,4 @@
+import { MandalaAnnouncement } from "@/components/sections/products/mandala-announcement";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
@@ -10,10 +11,12 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Программы по нейрографике и развитию эксперта",
   description:
-    "Онлайн-программы: нейрокомпозиция, персональная AI-система для эксперта и системная работа с намерением. Доступ на GetCourse.",
+    "Онлайн-курсы Галины Оноприенко. Научитесь рисовать нейромандалы, изучите нейрокомпозицию и работу с намерением. Программы и условия обучения на GetCourse.",
   path: "/programs",
   keywords: [
     "программы нейрографика",
+    "рисование мандал",
+    "нейромандалы",
     "нейрокомпозиция",
     "ИИ для экспертов",
     "продвижение услуги",
@@ -43,9 +46,13 @@ export default function ProgramsPage() {
             Программы по нейрографике и развитию эксперта
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Структурированные маршруты: нейрокомпозиция, продвижение услуги с ИИ
-            и системная работа с намерением.
+            Выберите тему для обучения — рисование мандал, нейрокомпозицию,
+            работу с намерением или продвижение услуг с ИИ.
           </p>
+        </div>
+
+        <div className="mb-12">
+          <MandalaAnnouncement />
         </div>
 
         <Suspense

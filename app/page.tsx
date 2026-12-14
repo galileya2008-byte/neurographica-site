@@ -1,3 +1,5 @@
+import { MandalaAnnouncement } from "@/components/sections/products/mandala-announcement";
+import { Container } from "@/components/layout/container";
 import { HeroHome } from "@/components/sections/hero/hero-home";
 import { FlagshipProgram } from "@/components/sections/products/flagship-program";
 import { DirectionsCards } from "@/components/sections/directions/directions-cards";
@@ -16,6 +18,9 @@ export default function HomePage() {
     <>
       <JsonLd data={faqPageSchema(faqItems)} />
       <HeroHome />
+      <Container size="wide" className="py-8">
+        <MandalaAnnouncement />
+      </Container>
       <DirectionsCards />
       <PopularMasterclasses />
       <FlagshipProgram />
