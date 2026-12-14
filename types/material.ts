@@ -37,6 +37,7 @@ export type Material = CardSettings & {
   interactiveUrl?: string;
   publishedAt: string;
   readingMinutes: number;
+  notifyTelegram?: boolean;
   /** Контекстный переход на продукт или тему вместо общей ссылки на каталог */
   relatedCta?: {
     label: string;

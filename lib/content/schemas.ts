@@ -76,6 +76,7 @@ export const materialSchema = z.object({
   interactiveUrl: z.string().startsWith("/").optional(),
   publishedAt: z.string().min(1),
   readingMinutes: z.number().positive(),
+  notifyTelegram: z.boolean().optional(),
   relatedCta: z
     .object({
       label: z.string().min(1),

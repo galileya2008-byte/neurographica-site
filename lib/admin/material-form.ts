@@ -10,6 +10,12 @@ export type MaterialFormState = {
   type: MaterialType;
   excerpt: string;
   contentText: string;
+  original?: Material;
+  seoTitle: string;
+  seoDescription: string;
+  buttonLabel: string;
+  buttonHref: string;
+  notifyTelegram: boolean;
   cover: string;
   mediaUrl: string;
   interactiveUrl: string;
@@ -26,6 +32,11 @@ export function emptyMaterialForm(cover = ""): MaterialFormState {
     type: "article",
     excerpt: "",
     contentText: "",
+    seoTitle: "",
+    seoDescription: "",
+    buttonLabel: "",
+    buttonHref: "",
+    notifyTelegram: false,
     cover,
     mediaUrl: "",
     interactiveUrl: "",
@@ -42,7 +53,13 @@ export function materialToForm(material: Material): MaterialFormState {
     slug: material.slug,
     type: material.type,
     excerpt: material.excerpt,
-    contentText: material.content,
+    original: material,
+    contentText: Array.isArray(material.content) ? material.content.join("\n\n") : material.content,
+    seoTitle: material.seo?.title ?? "",
+    seoDescription: material.seo?.description ?? "",
+    buttonLabel: material.relatedCta?.label ?? "",
+    buttonHref: material.relatedCta?.href ?? "",
+    notifyTelegram: material.notifyTelegram !== false,
     cover: material.cover ?? "",
     mediaUrl: material.mediaUrl ?? "",
     interactiveUrl: material.interactiveUrl ?? "",
@@ -94,24 +111,34 @@ export function formToMaterial(
     );
   }
 
+  const label = form.buttonLabel.trim();
+  const href = form.buttonHref.trim();
+  if (Boolean(label) !== Boolean(href)) {
+    throw new Error("Заполните и текст, и адрес кнопки или очистите оба поля");
+  }
+  if (href && !validPageUrl(href)) throw new Error("Проверьте ссылку кнопки");
   return {
-    id: `mat-${slug}`,
+    ...form.original,
+    id: form.original?.id ?? `mat-${slug}`,
     slug,
     type: form.type,
     title,
     excerpt,
     content,
-    ...(cover ? { cover } : {}),
-    ...(mediaUrl ? { mediaUrl } : {}),
-    ...(form.type === "interactive" ? { interactiveUrl } : {}),
+    cover,
+    mediaUrl,
+    interactiveUrl: form.type === "interactive" ? interactiveUrl : undefined,
+    relatedCta: label ? { ...form.original?.relatedCta, label, href } : undefined,
+    notifyTelegram: form.notifyTelegram,
     sortOrder,
     cardColor: form.cardColor,
-    ...(form.badge.trim() ? { badge: form.badge.trim() } : {}),
-    publishedAt: options?.publishedAt ?? new Date().toISOString().slice(0, 10),
+    badge: form.badge.trim() || undefined,
+    publishedAt: options?.publishedAt ?? form.original?.publishedAt ?? new Date().toISOString().slice(0, 10),
     readingMinutes: Math.round(readingMinutes),
     seo: {
-      title,
-      description: excerpt,
+      ...form.original?.seo,
+      title: form.seoTitle.trim() || undefined,
+      description: form.seoDescription.trim() || undefined,
     },
   };
 }
@@ -126,4 +153,19 @@ function isAllowedMediaUrl(value: string): boolean {
   } catch {
     return false;
   }
+}
+
+export function validPageUrl(value: string) {
+  if (!value || /[\s\\]/.test(value)) return false;
+  if (value.startsWith("/")) return !value.startsWith("//");
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) && Boolean(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+export function willNotify(form: MaterialFormState) {
+  return form.notifyTelegram && (!form.original || form.original.notifyTelegram === false);
 }

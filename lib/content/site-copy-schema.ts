@@ -42,6 +42,23 @@ export const siteCopyGroups: SiteCopyGroupDef[] = [
     ],
   },
   {
+    id: "mandala",
+    label: "Анонс на главной",
+    description: "Блок на главной и в каталоге программ. Отредактируйте тексты и ссылки, проверьте результат ниже и нажмите «Сохранить тексты».",
+    fields: [
+      { key: "home.mandala.start", label: "Строка над заголовком" },
+      { key: "home.mandala.title", label: "Заголовок" },
+      { key: "home.mandala.description", label: "Основной текст", multiline: true },
+      { key: "home.mandala.details", label: "Условия", multiline: true },
+      { key: "home.mandala.courseLabel", label: "Текст кнопки курса" },
+      { key: "home.mandala.courseUrl", label: "Ссылка на курс" },
+      { key: "home.mandala.articleLabel", label: "Текст ссылки на статью" },
+      { key: "home.mandala.articleUrl", label: "Ссылка на статью" },
+      { key: "home.mandala.image", label: "Путь к обложке на сайте" },
+      { key: "home.mandala.alt", label: "Описание картинки" },
+    ],
+  },
+  {
     id: "home-flagship",
     label: "Главная — флагман",
     description: "Блок программы «Персональная AI-система».",

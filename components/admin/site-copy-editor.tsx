@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { siteCopyGroups } from "@/lib/content/site-copy-schema";
+import { AnnouncementView } from "@/components/sections/products/announcement-view";
 import { Button } from "@/components/ui/button";
 
 type SiteCopyEditorProps = {
@@ -83,6 +84,13 @@ export function SiteCopyEditor({
               )}
             </label>
           ))}
+
+          {activeGroup.id === "mandala" && (
+            <div className="space-y-3">
+              <h3 className="text-xl">Предпросмотр анонса</h3>
+              <AnnouncementView values={values} preview />
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-3 pt-2">
             <Button type="button" disabled={loading || !canSave} onClick={onSave}>

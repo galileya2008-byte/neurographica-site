@@ -40,6 +40,8 @@ import {
 import {
   emptyMaterialForm,
   formToMaterial,
+  willNotify,
+  validPageUrl,
   materialToForm,
   type MaterialFormState,
 } from "@/lib/admin/material-form";
@@ -62,7 +64,8 @@ import {
   type ProductFormat,
   type ProductLevel,
 } from "@/types/product";
-import { MarkdownEditor } from "@/components/admin/markdown-editor";
+import { VisualEditor } from "@/components/admin/visual-editor";
+import { ArticleOptions } from "@/components/admin/article-options";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { ThemeEditor } from "@/components/admin/theme-editor";
@@ -247,6 +250,12 @@ export function AdminApp() {
       const payload = Object.fromEntries(
         siteCopyKeys.map((key) => [key, siteCopyValues[key] ?? ""]),
       );
+      if (!payload["home.mandala.title"]?.trim()) throw new Error("Заполните заголовок анонса на главной");
+      const image = payload["home.mandala.image"]?.trim();
+      if (image && (!image.startsWith("/") || !validPageUrl(image))) throw new Error("Укажите путь к обложке на сайте, например /images/covers/neiro-mandaly.webp");
+      for (const key of ["home.mandala.courseUrl", "home.mandala.articleUrl"]) {
+        if (!validPageUrl(payload[key])) throw new Error("Проверьте ссылки в разделе «Анонс на главной»");
+      }
       await saveSiteCopyConfig(token.trim(), payload, siteCopySha);
       const refreshed = await getSiteCopyConfig(token.trim());
       const next = Object.fromEntries(
@@ -644,6 +653,7 @@ export function AdminApp() {
           },
           { publishedAt: editingPublishedAt },
         );
+        if (willNotify(materialForm) && !window.confirm("Опубликовать материал и отправить анонс в канал @neiro_galina?")) return;
         await saveMaterial(token.trim(), material, editingSha);
         setMessage(
           mode === "create"
@@ -731,6 +741,7 @@ export function AdminApp() {
             {error ? <p className="text-sm text-red-700">{error}</p> : null}
             <Button type="submit">Войти</Button>
           </form>
+          <Link className="mt-5 inline-block text-accent underline" href="/admin/editor/">Попробовать редактор на учебной копии</Link>
         </Container>
       </section>
     );
@@ -1616,9 +1627,7 @@ function MaterialEditor({
             поисковикам — проиндексировать его.
           </p>
         ) : null}
-        <MarkdownEditor
-          required
-          rows={14}
+        <VisualEditor
           value={form.contentText}
           onChange={(contentText) =>
             setForm((prev) => ({ ...prev, contentText }))
@@ -1686,6 +1695,7 @@ function MaterialEditor({
         onUpload={onCoverUpload}
       />
 
+      <ArticleOptions form={form} setForm={setForm} pending={pendingCoverPreview} />
       <EditorActions loading={loading || uploadingAudio} canSave={canSave} onCancel={onCancel} />
     </form>
   );
